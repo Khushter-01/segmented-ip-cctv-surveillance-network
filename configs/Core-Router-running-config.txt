@@ -1,0 +1,56 @@
+!
+version 17.6.3
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Core-Router
+!
+ip cef
+no ipv6 cef
+!
+spanning-tree mode pvst
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip access-group BLOCK_CCTV_WAN in
+!
+interface GigabitEthernet0/0/1
+ ip address 8.8.8.1 255.0.0.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/3
+ no ip address
+ duplex auto
+ speed auto
+!
+ip classless
+!
+ip flow-export version 9
+!
+ip access-list extended BLOCK_CCTV_WAN
+ deny ip 192.168.30.0 0.0.0.255 host 8.8.8.8
+ permit ip any any
+!
+line con 0
+!
+line vty 0 4
+ login
+!
+end
